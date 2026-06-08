@@ -1,0 +1,267 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Loxee Genesis — mint dApp styles
+   Dark, minimal, single-column. Mobile-first; widens to a centered card on
+   desktop. No framework — just hand-rolled CSS variables.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #0a0b0f;
+  --surface: #14161d;
+  --surface-2: #1c1f29;
+  --border: #262a36;
+  --text: #e7e9ee;
+  --muted: #8a90a2;
+  --accent: #6e56cf;
+  --accent-hover: #7c66d9;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --err: #f85149;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── top bar ─────────────────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.brand-mark {
+  color: var(--accent);
+}
+
+.brand-name {
+  font-size: 14px;
+}
+
+/* ── hero ────────────────────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 32ch;
+}
+
+/* ── card ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.badge.phase-1 {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.badge.phase-2 {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* ── supply ──────────────────────────────────────────────────────────────── */
+.supply {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.supply-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.supply-row strong {
+  color: var(--text);
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transition: width 0.4s ease;
+}
+
+/* ── quantity ────────────────────────────────────────────────────────────── */
+.qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.qty-val {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.cost-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  padding: 14px 16px;
+  font-size: 15px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* ── notes ───────────────────────────────────────────────────────────────── */
+.note {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.note.ok {
+  color: var(--ok);
+}
+
+.note.warn {
+  color: var(--warn);
+}
+
+.note.err {
+  color: var(--err);
+}
+
+/* ── footer ──────────────────────────────────────────────────────────────── */
+.foot {
+  margin-top: auto;
+  padding-top: 36px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.foot a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: var(--text);
+}
+
+.foot .dot {
+  margin: 0 8px;
+}

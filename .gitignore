@@ -1,0 +1,25 @@
+# deps
+node_modules/
+# builds
+out/
+cache/
+artifacts/
+broadcast/
+dist/
+.next/
+# foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+# generated merkle artifacts (regenerate from allowlist.json)
+frontend/public/merkle.json
+# next
+frontend/.next/
+frontend/next-env.d.ts
+# env & logs
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+lcov.info
